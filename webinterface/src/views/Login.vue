@@ -8,6 +8,7 @@
 
       <p v-if="failuretext" class="auth-error" role="alert">{{ failuretext }}</p>
 
+      <form @submit.prevent="login" novalidate>
       <div class="auth-field">
         <label class="form-label" for="login-username">Username</label>
         <input
@@ -31,13 +32,13 @@
           autocomplete="current-password"
           v-model="input.password"
           placeholder="Your password"
-          @keyup.enter="login"
         />
       </div>
 
-      <button class="btn btn-lg btn-primary btn-block auth-submit" v-on:click="login">
+      <button type="submit" class="btn btn-lg btn-primary btn-block auth-submit">
         Sign in
       </button>
+      </form>
 
       <p class="auth-alt">
         No account yet? <router-link to="/register">Register</router-link>
